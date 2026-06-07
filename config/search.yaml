@@ -1,0 +1,32 @@
+# Restaurant reservation targets
+# The bot polls each entry and books the first available slot that matches.
+
+targets:
+  - name: "Carbone"
+    platform: resy          # resy | opentable
+    venue_id: "1505"        # Resy venue ID (find in the Resy URL)
+    party_size: 2
+    dates:                  # Try these dates in order (YYYY-MM-DD)
+      - "2026-06-20"
+      - "2026-06-21"
+      - "2026-06-22"
+    # Accept any slot between these times (24h format)
+    earliest_time: "18:00"
+    latest_time:   "21:00"
+    seat_type: "Dining Room" # Leave blank to accept any seat type
+
+  - name: "Don Angie"
+    platform: opentable
+    venue_id: "1234567"     # OpenTable restaurant ID (find in the OpenTable URL)
+    party_size: 2
+    dates:
+      - "2026-06-20"
+      - "2026-06-21"
+    earliest_time: "19:00"
+    latest_time:   "21:30"
+
+# How often to check for openings (seconds)
+poll_interval: 60
+
+# Stop trying after this many consecutive failures per target
+max_failures: 10
